@@ -4,14 +4,12 @@
 let
   user = config.system.primaryUser;
   trustJson = builtins.toJSON {
-    trustedtaps = [ "ryan-stoffel/taps" "youssofal/mtplx" ];
+    trustedtaps = [ "ryan-stoffel/taps" "youssofal/mtplx" "nikitabobko/tap" "felixkratz/formulae" ];
     trustedcasks = [
       "ryan-stoffel/taps/caffeine"
       "ryan-stoffel/taps/tidy"
       "ryan-stoffel/taps/auto-peer-evals"
-      "ryan-stoffel/taps/hush"
-      "ryan-stoffel/taps/photon"
-      "ryan-stoffel/taps/mochi"
+      "nikitabobko/tap/aerospace"
     ];
   };
 in
@@ -34,11 +32,20 @@ in
         name = "youssofal/mtplx";
         trusted = true;
       }
+      {
+        name = "nikitabobko/tap";
+        trusted = true;
+      }
+      {
+        name = "felixkratz/formulae";
+        trusted = true;
+      }
     ];
 
     casks = [
-      # launcher and productivity
+      # launcher, tiling and productivity
       "raycast"
+      "nikitabobko/tap/aerospace"
 
       # terminal
       "ghostty"
@@ -46,17 +53,12 @@ in
       # dev
       "tailscale-app"
       "visual-studio-code"
-      "docker-desktop"
+      "orbstack"
       "claude"
       "claude-code@latest"
-      "github"
       "codex"
-      # "t3-code@nightly" # cask points at a deleted release, re-enable once Homebrew bumps it
       "antigravity-cli"
-      "cursor"
-      "grok-bot"
       "chatgpt"
-      "figma"
       "android-studio"
 
       # browsers
@@ -64,32 +66,25 @@ in
       "helium-browser"
 
       # communication
-      "zoom"
       "slack"
-      "vesktop"
+      "discord"
 
       # notes
       "obsidian"
-      "notion"
-      "granola"
 
       # utilities
       "1password"
       "1password-cli"
-      "alt-tab"
       "mysides"
+      "homerow"
       "ryan-stoffel/taps/caffeine"
       "ryan-stoffel/taps/tidy"
       "ryan-stoffel/taps/auto-peer-evals"
-      "ryan-stoffel/taps/hush"
-      "ryan-stoffel/taps/photon"
-      "ryan-stoffel/taps/mochi"
       "shottr"
-      "syncthing-app"
 
       # media
       "spotify"
-      "blender"
+      "kap"
     ];
 
     brews = [
@@ -97,14 +92,13 @@ in
       "xcodes"
       "glab"
       "youssofal/mtplx/mtplx"
+      "felixkratz/formulae/borders"
     ];
 
     # Every mas app must stay listed here. `cleanup = "uninstall"` removes any
     # installed App Store app missing from the Brewfile.
     masApps = {
-      "Windows App" = 1295203466;
       "Xcode" = 497799835;
-      "Goodnotes" = 1444383602;
     };
   };
 

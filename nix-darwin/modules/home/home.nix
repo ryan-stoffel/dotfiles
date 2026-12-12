@@ -6,12 +6,12 @@
     ./finder.nix
     ./vscode.nix
     ./ghostty.nix
+    ./aerospace.nix
     ./btop.nix
     ./bat.nix
     ./projects.nix
     ./ssh.nix
     ./layout.nix
-    ./syncthing.nix
   ];
 
   home.username = username;
@@ -20,6 +20,7 @@
   home.sessionPath = [
     "$HOME/.npm-global/bin"
     "$HOME/.local/bin"
+    "$HOME/.orbstack/bin"
   ];
   home.sessionVariables = {
     EDITOR = "nvim";

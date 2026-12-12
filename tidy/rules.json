@@ -1,0 +1,129 @@
+{
+  "courseAliases" : {
+
+  },
+  "courseCodes" : [
+
+  ],
+  "courseSources" : {
+
+  },
+  "courseTerm" : "SP27",
+  "ignoreProcesses" : [
+    "mds",
+    "mds_stores",
+    "mdworker",
+    "mdworker_shared",
+    "mdsync",
+    "mdbulkimport",
+    "fseventsd",
+    "backupd",
+    "Spotlight",
+    "QuickLookSatellite",
+    "quicklookd",
+    "Tidy"
+  ],
+  "rules" : [
+    {
+      "destination" : "~/Pictures/Screenshots/{year}/{month}",
+      "enabled" : true,
+      "includeDirectories" : false,
+      "match" : {
+        "namePattern" : "^Screen ?shot (?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2}) at .+\\.png$",
+        "requiresCourseCode" : false
+      },
+      "name" : "Screenshots",
+      "trigger" : "event",
+      "watch" : [
+        "~/Desktop",
+        "~/Pictures/Screenshots"
+      ]
+    },
+    {
+      "destination" : "trash",
+      "enabled" : true,
+      "includeDirectories" : false,
+      "match" : {
+        "duplicate" : true,
+        "requiresCourseCode" : false
+      },
+      "name" : "Duplicate downloads",
+      "trigger" : "event",
+      "watch" : [
+        "~/Downloads"
+      ]
+    },
+    {
+      "destination" : "~/Documents/School/{term}/{course}",
+      "enabled" : true,
+      "includeDirectories" : false,
+      "match" : {
+        "requiresCourseCode" : true
+      },
+      "name" : "Course files",
+      "trigger" : "event",
+      "watch" : [
+        "~/Downloads"
+      ]
+    },
+    {
+      "destination" : "~/Documents/Career/Applications",
+      "enabled" : true,
+      "includeDirectories" : false,
+      "match" : {
+        "namePattern" : ".*(resume|cover[ _-]?letter).*\\.(pdf|docx?)",
+        "requiresCourseCode" : false
+      },
+      "name" : "Resumes and cover letters",
+      "trigger" : "event",
+      "watch" : [
+        "~/Downloads"
+      ]
+    },
+    {
+      "destination" : "trash",
+      "enabled" : true,
+      "includeDirectories" : false,
+      "match" : {
+        "extensions" : [
+          "dmg",
+          "pkg",
+          "xip"
+        ],
+        "minAgeDays" : 7,
+        "requiresCourseCode" : false
+      },
+      "name" : "Old installers",
+      "trigger" : "daily",
+      "watch" : [
+        "~/Downloads"
+      ]
+    },
+    {
+      "destination" : "trash",
+      "enabled" : true,
+      "includeDirectories" : true,
+      "match" : {
+        "minIdleDays" : 14,
+        "requiresCourseCode" : false
+      },
+      "name" : "Stale downloads",
+      "trigger" : "daily",
+      "watch" : [
+        "~/Downloads"
+      ]
+    }
+  ],
+  "schemaVersion" : 1,
+  "settleSeconds" : 5,
+  "skipExtensions" : [
+    "crdownload",
+    "download",
+    "part",
+    "partial",
+    "opdownload",
+    "aria2",
+    "filepart",
+    "tmp"
+  ]
+}

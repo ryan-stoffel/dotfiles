@@ -115,7 +115,7 @@ def services():
     running = docker.returncode == 0 and docker.stdout.strip()
     yield Check("services", "docker", "ok" if running else "warn",
                 f"engine {docker.stdout.strip()}" if running else "daemon not running",
-                "" if running else "open -a Docker")
+                "" if running else "open -a OrbStack")
 
 
 def tool_path(name):
@@ -148,11 +148,8 @@ def links():
                ".ssh/config": "ssh/config", ".config/raycast/scripts": "raycast",
                "Library/Application Support/Code/User/settings.json": "vscode/settings.json",
                ".claude/CLAUDE.md": "agents/AGENTS.md", ".codex/AGENTS.md": "agents/AGENTS.md",
-               ".cursor/rules/shared/RULE.md": "agents/AGENTS.md",
                ".claude/settings.json": "agents/claude/settings.json",
-               ".codex/config.toml": "agents/codex/config.toml",
-               ".cursor/cli-config.json": "agents/cursor/cli-config.json",
-               "Library/Application Support/Cursor/User/settings.json": "agents/cursor/settings.json"}
+               ".codex/config.toml": "agents/codex/config.toml"}
     for dest, source in managed.items():
         path = HOME / dest
         ok = path.is_symlink() and path.exists() and path.resolve() == (DOTS / source).resolve()
@@ -161,9 +158,9 @@ def links():
 
 LAYOUT = {
     "": {"Applications", "Desktop", "Developer", "Documents", "Downloads", "Library", "Movies", "Music",
-         "Pictures", "Public"},
-    "Documents": {"Career", "Personal", "School", "Work"},
-    "Downloads": {"Code", "Documents", "Images", "Random", "Videos"},
+         "OrbStack", "Pictures", "Public"},
+    "Developer": {"archive", "personal", "school", "scratch", "work"},
+    "Documents": {"Archive", "Career", "Personal", "School", "Work"},
 }
 
 

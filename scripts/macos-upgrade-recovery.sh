@@ -108,4 +108,4 @@ else
   warn "doctor.py not found"
 fi
 
-bold "Done. Open Docker Desktop if needed, then: dbrew && docker info"
+bold "Done. Open OrbStack if needed, then: dbrew && docker info"

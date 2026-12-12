@@ -16,6 +16,8 @@
       minimize-to-application = true;
       tilesize = 48;
       magnification = false;
+      # AeroSpace hides windows off-screen; grouping keeps Mission Control usable.
+      expose-group-apps = true;
     };
 
     finder = {
@@ -46,7 +48,7 @@
       TrackpadThreeFingerDrag = true;
     };
 
-    screencapture.location = "~/Screenshots";
+    screencapture.location = "~/Pictures/Screenshots";
 
     CustomUserPreferences = {
       "com.apple.finder" = {

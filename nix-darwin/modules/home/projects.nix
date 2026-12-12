@@ -8,6 +8,8 @@ in
   home.file.".local/bin/dotfiles-doctor".source = link "scripts/doctor.py";
   home.file.".local/bin/dotfiles-health".source = link "scripts/tui.py";
   home.file.".config/raycast/scripts".source = link "raycast";
+  # Tidy writes through this link, so rules edited in its window land in the repo.
+  home.file."Library/Application Support/Tidy/rules.json".source = link "tidy/rules.json";
 
   home.activation.linkAgents = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     run /bin/bash "${dotfiles}/scripts/link-agents.sh"

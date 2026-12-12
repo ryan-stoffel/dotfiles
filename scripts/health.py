@@ -115,7 +115,7 @@ def services():
     running = docker.returncode == 0 and docker.stdout.strip()
     yield Check("services", "docker", "ok" if running else "warn",
                 f"engine {docker.stdout.strip()}" if running else "daemon not running",
-                "" if running else "open -a Docker")
+                "" if running else "open -a OrbStack")
 
 
 def tool_path(name):
@@ -159,8 +159,8 @@ def links():
 LAYOUT = {
     "": {"Applications", "Desktop", "Developer", "Documents", "Downloads", "Library", "Movies", "Music",
          "Pictures", "Public"},
-    "Documents": {"Career", "Personal", "School", "Work"},
-    "Downloads": {"Code", "Documents", "Images", "Random", "Videos"},
+    "Developer": {"archive", "personal", "school", "scratch", "work"},
+    "Documents": {"Archive", "Career", "Personal", "School", "Work"},
 }
 
 

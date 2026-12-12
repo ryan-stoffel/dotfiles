@@ -134,7 +134,7 @@ After upgrading, if `nix` is missing or `rebuild` fails:
 The script checks Background Task Management (enable Nix **sh** items under
 **Login Items & Extensions → Allow in the Background** if prompted), remounts
 `/nix`, bootstraps Nix daemons, runs `dup`, `rebuild`, and `ddoctor`. Then run
-`dbrew`, reopen Docker Desktop, and confirm with `docker info`.
+`dbrew`, reopen OrbStack, and confirm with `docker info`.
 
 ## Fresh machine
 
@@ -157,7 +157,7 @@ upstream Nix, and Homebrew, then builds the locked configuration as your normal
 user and activates its concrete store output with sudo. This avoids root Git
 repository-ownership failures without weakening Git trust settings.
 Sign into the App Store for Xcode installation. Restore local SSH keys
-or configure 1Password, register Raycast scripts, and open Docker Desktop to
+or configure 1Password, register Raycast scripts, and open OrbStack to
 complete its setup and start its engine. macOS may request administrator
 authentication and application permissions.
 

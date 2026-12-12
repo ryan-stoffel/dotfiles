@@ -20,6 +20,7 @@
   home.sessionPath = [
     "$HOME/.npm-global/bin"
     "$HOME/.local/bin"
+    "$HOME/.orbstack/bin"
   ];
   home.sessionVariables = {
     EDITOR = "nvim";

@@ -53,7 +53,7 @@ in
       # dev
       "tailscale-app"
       "visual-studio-code"
-      "docker-desktop"
+      "orbstack"
       "claude"
       "claude-code@latest"
       "codex"
@@ -76,6 +76,7 @@ in
       "1password"
       "1password-cli"
       "mysides"
+      "homerow"
       "ryan-stoffel/taps/caffeine"
       "ryan-stoffel/taps/tidy"
       "ryan-stoffel/taps/auto-peer-evals"
@@ -83,6 +84,7 @@ in
 
       # media
       "spotify"
+      "kap"
     ];
 
     brews = [

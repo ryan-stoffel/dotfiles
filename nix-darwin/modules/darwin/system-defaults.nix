@@ -48,7 +48,7 @@
       TrackpadThreeFingerDrag = true;
     };
 
-    screencapture.location = "~/Screenshots";
+    screencapture.location = "~/Pictures/Screenshots";
 
     CustomUserPreferences = {
       "com.apple.finder" = {

@@ -1,5 +1,6 @@
 #!/bin/bash
 # Moves folders that apps drop into ~ into ~/Developer/scratch; empty ones are removed.
+# Hides entries that must stay in ~ but never need opening from Finder.
 set -u
 scratch="$HOME/Developer/scratch"
 
@@ -15,3 +16,8 @@ relocate() {
 }
 
 relocate "$HOME/Claude outputs" "$scratch/claude"
+
+# skills-lock.json is the skills CLI lock for ~/.agents/skills. Rewrites drop the flag, so re-apply on every run.
+for entry in Applications Public skills-lock.json; do
+  [ -e "$HOME/$entry" ] && chflags hidden "$HOME/$entry"
+done

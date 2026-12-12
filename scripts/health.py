@@ -158,7 +158,7 @@ def links():
 
 LAYOUT = {
     "": {"Applications", "Desktop", "Developer", "Documents", "Downloads", "Library", "Movies", "Music",
-         "OrbStack", "Pictures", "Public"},
+         "OrbStack", "Pictures", "Public", "skills-lock.json"},
     "Developer": {"archive", "personal", "school", "scratch", "work"},
     "Documents": {"Archive", "Career", "Personal", "School", "Work"},
 }

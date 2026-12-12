@@ -156,18 +156,18 @@ Bootstrap installs command-line tools (rerun after Apple's installer completes),
 upstream Nix, and Homebrew, then builds the locked configuration as your normal
 user and activates its concrete store output with sudo. This avoids root Git
 repository-ownership failures without weakening Git trust settings.
-Sign into the App Store for Xcode/Windows App installation. Restore local SSH keys
+Sign into the App Store for Xcode installation. Restore local SSH keys
 or configure 1Password, register Raycast scripts, and open Docker Desktop to
 complete its setup and start its engine. macOS may request administrator
 authentication and application permissions.
 
 ## Layout
 
-- `agents/`: Claude, Codex, and Cursor settings. Edit `agents/AGENTS.md` for shared
+- `agents/`: Claude and Codex settings. Edit `agents/AGENTS.md` for shared
   instructions and add personal skills under `agents/skills/<name>/SKILL.md`.
   `scripts/link-agents.sh` links these into each app's expected location; app-managed
   skills, credentials, and session history remain in their native directories.
-  Claude settings and Cursor CLI settings contain credentials, so Git ignores them.
+  Claude settings contain credentials, so Git ignores them.
 - `nix-darwin/`: the Macs. Shared modules, per-machine `hosts/`, pinned inputs, dev shells.
 - `nixos/`: the ThinkPad dev server (NixOS), its own flake. See below.
 - `omarchy/`: the Omarchy MacBook (M3 Pro): desktop config, plus Touch ID and 120 Hz display kernel patches.

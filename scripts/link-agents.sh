@@ -41,7 +41,6 @@ link_file() {
 
 link_file "$HOME/.claude/CLAUDE.md"
 link_file "$HOME/.codex/AGENTS.md"
-link_file "$HOME/.cursor/rules/shared/RULE.md"
 
 link_config "$HOME/.claude/settings.json" "$src/claude/settings.json"
 link_config "$HOME/.claude/settings.local.json" "$src/claude/settings.local.json"
@@ -51,12 +50,8 @@ link_config "$HOME/.codex/config.toml" "$src/codex/config.toml"
 link_config "$HOME/.codex/hooks.json" "$src/codex/hooks.json"
 link_config "$HOME/.codex/herdr-agent-state.sh" "$src/codex/herdr-agent-state.sh"
 link_config "$HOME/.codex/browser/config.toml" "$src/codex/browser/config.toml"
-link_config "$HOME/.cursor/cli-config.json" "$src/cursor/cli-config.json"
-link_config "$HOME/.cursor/argv.json" "$src/cursor/argv.json"
-[ "$(uname)" = Darwin ] &&
-  link_config "$HOME/Library/Application Support/Cursor/User/settings.json" "$src/cursor/settings.json"
 
-for dest in "$HOME/.claude/skills" "$HOME/.agents/skills" "$HOME/.cursor/skills"; do
+for dest in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
   mkdir -p "$dest"
   for entry in "$dest"/*; do
     if [ -L "$entry" ] && [ ! -e "$entry" ]; then

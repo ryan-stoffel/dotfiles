@@ -6,12 +6,12 @@
     ./finder.nix
     ./vscode.nix
     ./ghostty.nix
+    ./aerospace.nix
     ./btop.nix
     ./bat.nix
     ./projects.nix
     ./ssh.nix
     ./layout.nix
-    ./syncthing.nix
   ];
 
   home.username = username;

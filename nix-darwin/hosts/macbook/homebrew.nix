@@ -6,11 +6,4 @@
     { name = "clerk/stable"; trusted = false; }
     { name = "depot/tap"; trusted = false; }
   ];
-
-  homebrew.casks = [
-    "microsoft-word"
-    "microsoft-excel"
-    "microsoft-powerpoint"
-    "microsoft-teams"
-  ];
 }

@@ -1,0 +1,98 @@
+# AeroSpace: Omarchy-style tiling on macOS. https://nikitabobko.github.io/AeroSpace/guide
+# Symlinked live into ~/.config/aerospace/aerospace.toml via nix-darwin/modules/home/aerospace.nix.
+# Reload after editing: alt-shift-; then r.
+#
+# Option (alt) plays Omarchy's Super key, so Cmd shortcuts (copy, tabs, Cmd+arrows)
+# keep working in every app. Bindings follow Omarchy's defaults.
+
+start-at-login = true
+after-startup-command = [
+  # Omarchy's subtle focus border: Everforest gray at ~55%, square corners.
+  'exec-and-forget /opt/homebrew/bin/borders active_color=0x8c9da9a0 inactive_color=0x00000000 width=2.0 style=square hidpi=on',
+]
+
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+automatically-unhide-macos-hidden-apps = true
+
+# Omarchy gaps: 2 per window side (4 between windows), 5 at the screen edge.
+[gaps]
+inner.horizontal = 4
+inner.vertical = 4
+outer.left = 5
+outer.bottom = 5
+outer.top = 5
+outer.right = 5
+
+[mode.main.binding]
+# Apps
+alt-enter = 'exec-and-forget open -na Ghostty'
+alt-shift-b = 'exec-and-forget open -na Zen'
+alt-shift-f = 'exec-and-forget open ~'
+alt-shift-n = 'exec-and-forget open -a "Visual Studio Code"'
+alt-shift-t = 'exec-and-forget open -na Ghostty --args -e btop'
+alt-shift-o = 'exec-and-forget open -a Obsidian'
+alt-shift-m = 'exec-and-forget open -a Spotify'
+alt-shift-a = 'exec-and-forget open -a Claude'
+alt-shift-slash = 'exec-and-forget open -a 1Password'
+
+# Windows
+alt-w = 'close'
+alt-f = 'fullscreen'
+alt-t = 'layout floating tiling'
+alt-j = 'layout tiles horizontal vertical'
+alt-left = 'focus left'
+alt-down = 'focus down'
+alt-up = 'focus up'
+alt-right = 'focus right'
+alt-shift-left = 'move left'
+alt-shift-down = 'move down'
+alt-shift-up = 'move up'
+alt-shift-right = 'move right'
+alt-minus = 'resize smart -50'
+alt-equal = 'resize smart +50'
+
+# Workspaces
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-7 = 'workspace 7'
+alt-8 = 'workspace 8'
+alt-9 = 'workspace 9'
+alt-0 = 'workspace 10'
+alt-shift-1 = 'move-node-to-workspace 1'
+alt-shift-2 = 'move-node-to-workspace 2'
+alt-shift-3 = 'move-node-to-workspace 3'
+alt-shift-4 = 'move-node-to-workspace 4'
+alt-shift-5 = 'move-node-to-workspace 5'
+alt-shift-6 = 'move-node-to-workspace 6'
+alt-shift-7 = 'move-node-to-workspace 7'
+alt-shift-8 = 'move-node-to-workspace 8'
+alt-shift-9 = 'move-node-to-workspace 9'
+alt-shift-0 = 'move-node-to-workspace 10'
+alt-tab = 'workspace --wrap-around next'
+alt-shift-tab = 'workspace --wrap-around prev'
+
+alt-shift-semicolon = 'mode service'
+
+# alt-shift-; then: r reload config, f float/tile, backspace close all but focused.
+[mode.service.binding]
+esc = 'mode main'
+r = ['reload-config', 'mode main']
+f = ['layout floating tiling', 'mode main']
+backspace = ['close-all-windows-but-current', 'mode main']
+
+# Settings windows and dialogs stay floating.
+[[on-window-detected]]
+if.app-id = 'com.apple.systempreferences'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.1password.1password'
+run = 'layout floating'

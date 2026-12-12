@@ -32,5 +32,3 @@ ssh/config.local
 projects/config.local.toml
 agents/claude/settings.local.json
 agents/claude/settings.json
-agents/cursor/cli-config.json
-agents/cursor/argv.json

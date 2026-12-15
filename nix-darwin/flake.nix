@@ -49,7 +49,7 @@
           shell = packages: pkgs.mkShellNoCC { inherit packages; };
         in
         {
-          node = shell [ pkgs.nodejs_22 ];
+          node = shell [ pkgs.nodejs_26 ];
           python = shell [ pkgs.python312 pkgs.uv pkgs.ruff ];
           rust = shell [ pkgs.cargo pkgs.rustc pkgs.rustfmt pkgs.clippy pkgs.pkg-config ];
           java = shell [ pkgs.jdk21 pkgs.maven ];

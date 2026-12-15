@@ -54,7 +54,7 @@
     nil
 
     # Node runtime with npm and npx
-    nodejs_22
+    nodejs_26
 
     # Previously installed in an unmanaged personal Nix profile.
     jdk21

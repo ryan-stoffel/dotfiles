@@ -65,7 +65,7 @@ No application test, build, or dev server is started just by opening a project.
 ## Development environments
 
 Home Manager enables direnv + nix-direnv and its Zsh hook. The flake provides
-`node` (Node 22), `python` (Python 3.12, uv, Ruff), `rust`, `java`, and `swift`
+`node` (Node 26), `python` (Python 3.12, uv, Ruff), `rust`, `java`, and `swift`
 shells. Project tasks enter the appropriate pinned shell automatically, or use
 an existing `.envrc` through `direnv exec`. For pnpm/yarn/bun projects, supply that
 package manager in the project's own environment; it is not installed implicitly.

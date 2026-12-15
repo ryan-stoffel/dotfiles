@@ -6,10 +6,6 @@
 # keep working in every app. Bindings follow Omarchy's defaults.
 
 start-at-login = true
-after-startup-command = [
-  # Omarchy's subtle focus border: Everforest gray at ~55%, square corners.
-  'exec-and-forget /opt/homebrew/bin/borders active_color=0x8c9da9a0 inactive_color=0x00000000 width=2.0 style=square hidpi=on',
-]
 
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
@@ -96,3 +92,9 @@ run = 'layout floating'
 [[on-window-detected]]
 if.app-id = 'com.1password.1password'
 run = 'layout floating'
+
+# Every other new tiled window: split like Omarchy's dwindle layout, so a third window
+# halves its neighbor instead of adding a column too narrow for apps with a minimum width.
+[[on-window-detected]]
+if.during-aerospace-startup = false
+run = 'exec-and-forget ~/.dotfiles/aerospace/dwindle.sh'

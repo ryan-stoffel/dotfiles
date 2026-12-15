@@ -4,7 +4,7 @@
 let
   user = config.system.primaryUser;
   trustJson = builtins.toJSON {
-    trustedtaps = [ "ryan-stoffel/taps" "youssofal/mtplx" "nikitabobko/tap" "felixkratz/formulae" ];
+    trustedtaps = [ "ryan-stoffel/taps" "youssofal/mtplx" "nikitabobko/tap" ];
     trustedcasks = [
       "ryan-stoffel/taps/caffeine"
       "ryan-stoffel/taps/tidy"
@@ -34,10 +34,6 @@ in
       }
       {
         name = "nikitabobko/tap";
-        trusted = true;
-      }
-      {
-        name = "felixkratz/formulae";
         trusted = true;
       }
     ];
@@ -92,7 +88,6 @@ in
       "xcodes"
       "glab"
       "youssofal/mtplx/mtplx"
-      "felixkratz/formulae/borders"
     ];
 
     # Every mas app must stay listed here. `cleanup = "uninstall"` removes any

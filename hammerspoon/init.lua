@@ -10,7 +10,7 @@ hs.dockIcon(false)
 -- The macOS menu bar is hidden behind SketchyBar and slides in whenever the pointer
 -- touches the top edge of a screen. Stop the pointer EDGE points short of that edge.
 -- Hold Option while moving up to reach the real menu bar.
-local EDGE = 4
+local EDGE = 6 -- macOS reveals the bar at 4pt or less on macOS 27
 local types = hs.eventtap.event.types
 
 -- Global so it isn't garbage-collected.

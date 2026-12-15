@@ -4,14 +4,15 @@
   # `diskutil mount`: if that ran before the APFS volume was ready, /nix stayed
   # empty and every shell lost nix (/etc/zshenv and ~/.zshrc point into
   # /nix/store). This retries every 5s until the mount succeeds. It must not
-  # reference /nix/store, since it runs before /nix exists.
+  # reference /nix/store, since it runs before /nix exists. The fstab UUID is
+  # uppercased because diskutil on macOS 27 no longer matches lowercase UUIDs.
   launchd.daemons.darwin-store.serviceConfig = {
     ProgramArguments = [
       "/bin/sh"
       "-c"
       ''
         /sbin/mount | /usr/bin/grep -q ' on /nix ' && exit 0
-        uuid=$(/usr/bin/awk '$2 == "/nix" { sub("UUID=", "", $1); print $1 }' /etc/fstab)
+        uuid=$(/usr/bin/awk '$2 == "/nix" { sub("UUID=", "", $1); print $1 }' /etc/fstab | /usr/bin/tr a-f A-F)
         exec /usr/sbin/diskutil mount -mountPoint /nix "''${uuid:-Nix Store}"
       ''
     ];

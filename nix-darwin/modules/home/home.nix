@@ -7,6 +7,7 @@
     ./vscode.nix
     ./ghostty.nix
     ./aerospace.nix
+    ./desktop.nix
     ./btop.nix
     ./bat.nix
     ./projects.nix

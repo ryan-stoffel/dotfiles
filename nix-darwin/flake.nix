@@ -28,6 +28,7 @@
           ./modules/darwin/fonts.nix
           ./modules/darwin/nix-daemon.nix
           ./modules/darwin/desktop.nix
+          ./modules/darwin/sketchybar.nix
           ./hosts/${host}
           home-manager.darwinModules.home-manager
           {

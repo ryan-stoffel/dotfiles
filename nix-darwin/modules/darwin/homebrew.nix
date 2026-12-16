@@ -59,6 +59,7 @@ in
 
       # browsers
       "zen"
+      "thebrowsercompany-dia"
       "helium-browser"
 
       # communication
@@ -72,6 +73,7 @@ in
       "1password"
       "1password-cli"
       "mysides"
+      "hammerspoon"
       "homerow"
       "ryan-stoffel/taps/caffeine"
       "ryan-stoffel/taps/tidy"

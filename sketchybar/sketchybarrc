@@ -1,0 +1,59 @@
+#!/bin/bash
+# SketchyBar: Omarchy's top bar on macOS. https://felixkratz.github.io/SketchyBar/
+# Symlinked live into ~/.config/sketchybar via nix-darwin/modules/home/desktop.nix.
+# Reload after editing: sketchybar --reload
+#
+# Layout matches the Omarchy shell bar (omarchy/config/home/.config/omarchy/shell.json):
+# Apple logo and workspaces on the left, status icons and clock on the right, white
+# on opaque black. 34pt tall so it covers the notch exactly like the menu bar it replaces.
+# The right padding leaves room for macOS's privacy dot (mic, camera, screen recording),
+# which always draws in the top-right corner.
+
+PLUGINS="$CONFIG_DIR/plugins"
+WHITE=0xffffffff
+FONT="JetBrainsMono Nerd Font"
+
+sketchybar --bar position=top height=34 color=0xff000000 padding_left=10 padding_right=30 \
+  topmost=window sticky=on
+
+sketchybar --default \
+  icon.font="$FONT:Regular:15.0" icon.color=$WHITE \
+  label.font="$FONT:Regular:13.0" label.color=$WHITE \
+  padding_left=4 padding_right=4 icon.padding_left=4 icon.padding_right=4 \
+  label.padding_left=4 label.padding_right=4
+
+# Left: Apple logo opens Raycast, the Omarchy menu stand-in.
+sketchybar --add item logo left \
+  --set logo icon= icon.font="$FONT:Regular:17.0" label.drawing=off \
+  click_script="open -a Raycast"
+
+# AeroSpace workspaces 1-10. plugins/aerospace.sh decides which show and how bright.
+sketchybar --add event aerospace_workspace_change
+for sid in 1 2 3 4 5 6 7 8 9 10; do
+  sketchybar --add item "space.$sid" left \
+    --set "space.$sid" icon.drawing=off label="$sid" label.padding_left=6 label.padding_right=6 \
+      click_script="/opt/homebrew/bin/aerospace workspace $sid"
+done
+sketchybar --add item spaces left \
+  --set spaces drawing=off update_freq=5 script="$PLUGINS/aerospace.sh" \
+  --subscribe spaces aerospace_workspace_change front_app_switched system_woke
+
+# Right, from the edge inward: clock, battery, volume, Wi-Fi.
+# Clicks open the matching System Settings page, like Omarchy's bar opens its TUIs.
+SETTINGS="open x-apple.systempreferences:com.apple"
+sketchybar --add item clock right \
+  --set clock update_freq=10 icon.drawing=off script="$PLUGINS/clock.sh" \
+    click_script="open -a Calendar" \
+  --add item battery right \
+  --set battery update_freq=60 script="$PLUGINS/battery.sh" \
+    click_script="$SETTINGS.Battery-Settings.extension" \
+  --subscribe battery power_source_change system_woke \
+  --add item volume right \
+  --set volume script="$PLUGINS/volume.sh" label.drawing=off \
+  --subscribe volume volume_change mouse.clicked mouse.scrolled \
+  --add item wifi right \
+  --set wifi update_freq=30 script="$PLUGINS/wifi.sh" label.drawing=off \
+    click_script="$SETTINGS.wifi-settings-extension" \
+  --subscribe wifi wifi_change system_woke
+
+sketchybar --update

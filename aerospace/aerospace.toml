@@ -5,7 +5,16 @@
 # Option (alt) plays Omarchy's Super key, so Cmd shortcuts (copy, tabs, Cmd+arrows)
 # keep working in every app. Bindings follow Omarchy's defaults.
 
+config-version = 2
 start-at-login = true
+
+# Omarchy keeps workspaces 1-5 around even when empty; 6-10 appear on use.
+persistent-workspaces = ['1', '2', '3', '4', '5']
+
+# Tell SketchyBar (sketchybar/) which workspace is focused.
+exec-on-workspace-change = ['/bin/bash', '-c',
+  '/run/current-system/sw/bin/sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE',
+]
 
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
@@ -15,12 +24,14 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 automatically-unhide-macos-hidden-apps = true
 
 # Omarchy gaps: 2 per window side (4 between windows), 5 at the screen edge.
+# The top edge clears SketchyBar (34pt). The built-in display already reserves
+# 32pt for the notch even with the menu bar hidden, so it needs less.
 [gaps]
 inner.horizontal = 4
 inner.vertical = 4
 outer.left = 5
 outer.bottom = 5
-outer.top = 5
+outer.top = [{ monitor.built-in = 5 }, 39]
 outer.right = 5
 
 [mode.main.binding]

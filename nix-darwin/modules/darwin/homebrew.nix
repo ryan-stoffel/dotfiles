@@ -59,6 +59,7 @@ in
 
       # browsers
       "zen"
+      "thebrowsercompany-dia"
       "helium-browser"
 
       # communication

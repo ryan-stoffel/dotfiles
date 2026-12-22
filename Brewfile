@@ -12,6 +12,9 @@ cask "antigravity"
 # Terminal
 cask "rex-app"
 
+# Development
+brew "node" # Parallax needs 22.16+ to run Claude
+
 # Browser
 cask "ardia"
 

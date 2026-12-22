@@ -24,6 +24,7 @@ cask "microsoft-teams" # pkg installer, asks for an admin password
 cask "1password"
 cask "raycast"
 cask "obsidian"
+cask "shottr" # screenshots
 
 # Media
 cask "spotify"

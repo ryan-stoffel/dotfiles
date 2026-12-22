@@ -1,0 +1,12 @@
+# Git identity and GitHub routing. Maintained by Claude; ~/.gitconfig includes it.
+
+# Default only: a repo can still set its own; `git.sh check` flags any that do.
+[user]
+	name = Ryan Stoffel
+	email = stoffel.thomas.ryan@gmail.com
+	useConfigOnly = true
+
+# Push to GitHub over SSH even when the repo was cloned by HTTPS.
+# Fetches keep their own URL, so public HTTPS downloads never need 1Password.
+[url "git@github.com:"]
+	pushInsteadOf = https://github.com/

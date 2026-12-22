@@ -1,0 +1,12 @@
+# GitHub over the 1Password SSH agent. Maintained by Claude; ~/.ssh/config includes it.
+
+Host github.com
+  User git
+  IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+  # Public half only: tells SSH which one key to request from 1Password.
+  IdentityFile ~/.dotfiles/ssh/github.pub
+  IdentitiesOnly yes
+  # GitHub's published host keys (https://api.github.com/meta), so there is no
+  # "are you sure you want to connect" question and an impostor is refused.
+  UserKnownHostsFile ~/.dotfiles/ssh/known_hosts
+  StrictHostKeyChecking yes

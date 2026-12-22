@@ -1,0 +1,5 @@
+# Managed by ~/.dotfiles/git.sh; edit it there, not in ~/.config/1Password.
+# 1Password offers SSH only the keys listed here.
+[[ssh-keys]]
+item = "git"
+vault = "Personal"

@@ -1,0 +1,33 @@
+# Apps on this Mac.
+# Apply: brew bundle --file=~/.dotfiles/Brewfile
+
+# AI
+cask "claude"
+cask "claude-code@latest"
+cask "chatgpt"
+cask "codex"
+cask "google-gemini" # Google's assistant; the "gemini" cask is MacPaw's duplicate finder
+cask "antigravity"
+
+# Terminal
+cask "rex-app"
+
+# Browser
+cask "ardia"
+
+# Communication
+cask "slack"
+cask "discord"
+cask "microsoft-teams" # pkg installer, asks for an admin password
+
+# Productivity
+cask "1password"
+cask "raycast"
+cask "obsidian"
+
+# Media
+cask "spotify"
+
+# Not installable through Homebrew's official casks:
+# - Parallax nightly: https://github.com/ryan-stoffel/parallax/releases (updates itself)
+# - Muse: https://muse.ai (cask disabled 2026-10-01, download needs a signed URL)

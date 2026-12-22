@@ -1,5 +1,5 @@
 #!/bin/bash
-# Fast keyboard + instant Dock. Maintained by Claude; ask Claude to change it.
+# Fast keyboard, instant Dock, detailed Finder. Maintained by Claude; ask Claude to change it.
 #
 #   macos.sh          apply settings (only touches what has drifted)
 #   macos.sh check    report current state, exit 1 if anything has drifted
@@ -21,12 +21,34 @@ NSGlobalDomain|ApplePressAndHoldEnabled|bool|0
 com.apple.dock|autohide|bool|1
 com.apple.dock|autohide-delay|float|0
 com.apple.dock|autohide-time-modifier|float|0
+NSGlobalDomain|AppleShowAllExtensions|bool|1
+com.apple.finder|FXPreferredViewStyle|string|clmv
+com.apple.finder|FXPreferredSearchViewStyle|string|clmv
+com.apple.finder|ShowPathbar|bool|1
+com.apple.finder|ShowStatusBar|bool|1
+com.apple.finder|ShowPreviewPane|bool|1
+com.apple.finder|_FXShowPosixPathInTitle|bool|1
+com.apple.finder|_FXEnableColumnAutoSizing|bool|1
+com.apple.finder|ShowRecentTags|bool|0
+com.apple.finder|NewWindowTarget|string|PfHm
+com.apple.finder|NewWindowTargetPath|string|file://$HOME/
 "
 # ApplePressAndHoldEnabled=0: holding a letter repeats it (no accent popup).
+# clmv: column view. PfHm: new windows open the home folder.
+# Downloads and /Applications ignore the default view; each was set to columns once
+# in Finder, which saves that in a .DS_Store file (Downloads: the one in ~).
+# The Finder sidebar and list/icon view details live in finder.js.
+
+# Folders hidden in Finder (still there; Cmd+Shift+. shows them).
+HIDDEN="
+$HOME/Public
+$HOME/Public/Drop Box
+"
 
 LABEL="local.dotfiles.macos"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
-SELF="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
+DIR="$(cd "$(dirname "$0")" && pwd)"
+SELF="$DIR/$(basename "$0")"
 TICK_NS=15000000
 
 # Live keyboard state: succeeds if every device reporting property $1 has value $2.
@@ -46,7 +68,7 @@ live_ok() {
 }
 
 walk() {  # check|apply
-  local drift=0 dock=0 domain key type want have value
+  local drift=0 dock=0 finder=0 domain key type want have value out
   while IFS='|' read -r domain key type want; do
     [ -n "$domain" ] || continue
     have="$(/usr/bin/defaults read "$domain" "$key" 2>/dev/null || echo unset)"
@@ -57,7 +79,10 @@ walk() {  # check|apply
     case "$type$want" in bool1) value=true ;; bool0) value=false ;; *) value="$want" ;; esac
     /usr/bin/defaults write "$domain" "$key" "-$type" "$value"
     echo "set    $key: $have -> $want"
-    if [ "$domain" = com.apple.dock ]; then dock=1; fi
+    case "$domain:$key" in
+      com.apple.dock:*) dock=1 ;;
+      com.apple.finder:*|*:AppleShowAllExtensions) finder=1 ;;
+    esac
   done <<< "$SETTINGS"
 
   if live_ok; then
@@ -68,6 +93,22 @@ walk() {  # check|apply
     set_hid "$KEY_REPEAT" "$INITIAL_KEY_REPEAT"; echo "set    live keyboard speed"
   fi
 
+  while IFS= read -r have; do
+    [ -d "$have" ] || continue
+    case ",$(/usr/bin/stat -f %Sf "$have")," in
+      *,hidden,*) echo "ok     hidden: $have" ;;
+      *) if [ "$1" = check ]; then echo "DRIFT  not hidden: $have"; drift=1
+         else /usr/bin/chflags hidden "$have"; echo "set    hidden: $have"; fi ;;
+    esac
+  done <<< "$HIDDEN"
+
+  if [ "$1" = apply ]; then mkdir -p "$HOME/Developer"; fi  # the sidebar links to it
+  out="$(/usr/bin/osascript -l JavaScript "$DIR/finder.js" "$1")" || out="DRIFT  finder.js failed"
+  printf '%s\n' "$out"
+  case "$out" in *DRIFT*) drift=1 ;; esac
+  case "$out" in *"set    "*) finder=1 ;; esac
+
+  if [ "$finder" = 1 ]; then /usr/bin/killall Finder || true; fi  # relaunches itself
   if [ "$dock" = 1 ]; then /usr/bin/killall Dock || true; fi  # relaunches itself
   [ "$1" = apply ] || return "$drift"
 }
@@ -97,9 +138,18 @@ XML
     ;;
   undo)
     unload_agent; rm -f "$PLIST"
+    while IFS= read -r have; do
+      if [ -d "$have" ]; then /usr/bin/chflags nohidden "$have"; fi
+    done <<< "$HIDDEN"
     for k in KeyRepeat InitialKeyRepeat ApplePressAndHoldEnabled; do
       /usr/bin/defaults delete NSGlobalDomain "$k" 2>/dev/null || true
     done
+    /usr/bin/defaults delete NSGlobalDomain AppleShowAllExtensions 2>/dev/null || true
+    for k in FXPreferredViewStyle FXPreferredSearchViewStyle ShowPathbar ShowStatusBar ShowPreviewPane \
+             _FXShowPosixPathInTitle _FXEnableColumnAutoSizing ShowRecentTags NewWindowTarget NewWindowTargetPath; do
+      /usr/bin/defaults delete com.apple.finder "$k" 2>/dev/null || true
+    done  # the sidebar and view details stay: change those in Finder's settings
+    /usr/bin/killall Finder || true
     for k in autohide-delay autohide-time-modifier; do  # auto-hide itself stays on
       /usr/bin/defaults delete com.apple.dock "$k" 2>/dev/null || true
     done

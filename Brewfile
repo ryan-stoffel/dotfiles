@@ -11,6 +11,11 @@ cask "antigravity"
 
 # Terminal
 cask "rex-app"
+cask "font-fira-code-nerd-font"
+brew "starship" # prompt
+brew "lsd" # ls with icons
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"
 
 # Development
 brew "node" # Parallax needs 22.16+ to run Claude

@@ -1,0 +1,19 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# A blank line, then the path and Git branch, then ❯ on its own line.
+# Colors are the terminal's own, so they follow the Rex theme.
+format = "$directory$git_branch$line_break$character"
+
+[directory]
+format = "[$path]($style) "
+style = "blue"
+truncation_length = 0
+truncate_to_repo = false
+
+[git_branch]
+format = "[$branch]($style)"
+style = "green"
+
+[character]
+success_symbol = "[❯](purple)"
+error_symbol = "[❯](red)"

@@ -1,0 +1,20 @@
+# Prompt, highlighting and ls icons. Loaded by ~/.zshrc; terminal.sh sets that up.
+
+# Skip shells without a screen, so scripts and agents keep the plain ls.
+[[ -o interactive && -t 1 ]] || return 0
+
+export STARSHIP_CONFIG="$HOME/.dotfiles/terminal/starship.toml"
+eval "$(starship init zsh)"
+
+# Once a command runs, shrink its prompt to just ❯.
+autoload -Uz add-zsh-hook add-zle-hook-widget
+_full_prompt=$PROMPT
+_restore_prompt() { PROMPT=$_full_prompt }
+_shrink_prompt() { PROMPT='%F{magenta}❯%f '; zle reset-prompt }
+add-zsh-hook precmd _restore_prompt
+add-zle-hook-widget line-finish _shrink_prompt
+
+alias ls="lsd -l --blocks permission,size,date,name --date '+%b %d %H:%M'"
+
+source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh # must be last

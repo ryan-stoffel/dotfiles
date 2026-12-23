@@ -14,6 +14,19 @@ cask "rex-app"
 
 # Development
 brew "node" # Parallax needs 22.16+ to run Claude
+brew "pnpm"
+brew "uv" # Python versions and packages
+
+# Command-line tools for agents
+brew "gh" # GitHub
+brew "glab" # GitLab
+brew "ripgrep" # text search
+brew "fd" # file search
+brew "ast-grep" # code search and rewrite by syntax
+brew "yq" # YAML and TOML; macOS already has jq
+brew "shellcheck" # shell script linting
+brew "gitleaks" # secret scanning before pushes
+brew "ffmpeg" # images and GIFs for pull requests
 
 # Browser
 cask "ardia"

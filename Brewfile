@@ -3,11 +3,13 @@
 
 # AI
 cask "claude"
+cask "claude-duet"
 cask "claude-code@latest"
 cask "chatgpt"
 cask "codex"
 cask "google-gemini" # Google's assistant; the "gemini" cask is MacPaw's duplicate finder
 cask "antigravity"
+cask "t3-code@nightly"
 
 # Terminal
 cask "rex-app"
